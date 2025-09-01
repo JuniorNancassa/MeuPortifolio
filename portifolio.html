@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Natypanah Fernando</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Reset e fontes */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body {background:#f0f2f5; color:#333; transition: background 0.3s;}
+a {text-decoration:none;}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(90deg,#4CAF50,#45a049);
+    color:#fff;
+    padding:15px 30px;
+    position: fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1 {font-size:1.6em; font-weight:700;}
+nav ul {
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+nav ul li a {
+    color:#fff;
+    font-weight:bold;
+    transition: all 0.3s;
+}
+nav ul li a:hover {color:#c8e6c9;}
+
+/* Menu hamburger mobile */
+.menu-btn {display:none; font-size:1.8em; cursor:pointer;}
+@media(max-width:768px){
+    nav ul {display:none; flex-direction:column; background:#4CAF50; position:absolute; top:60px; right:0; width:180px; border-radius:6px; padding:10px;}
+    nav ul.active {display:flex;}
+    .menu-btn {display:block;}
+}
+
+/* Conteúdo principal */
+main {
+    padding:120px 20px 50px 20px;
+}
+
+/* Seções */
+section {margin-bottom:60px;}
+section h2 {color:#4CAF50; font-size:2em; margin-bottom:25px; text-align:center; position:relative;}
+section h2::after {
+    content:"";
+    display:block;
+    width:60px;
+    height:4px;
+    background:#4CAF50;
+    margin:10px auto 0 auto;
+    border-radius:2px;
+}
+
+/* Card pessoal */
+.personal-card {
+    background:#fff;
+    border-radius:14px;
+    padding:25px;
+    max-width:320px;
+    margin:0 auto 40px auto;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    text-align:center;
+    opacity:0;
+    transform: translateY(30px);
+    transition: all 0.6s;
+}
+.personal-card img {
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:4px solid #4CAF50;
+}
+.personal-card h3 {margin-bottom:8px; color:#333;}
+.personal-card p {font-size:0.95em; margin-bottom:5px;}
+
+/* Cards */
+.section-content {display:flex; flex-wrap:wrap; gap:25px; justify-content:center;}
+.card {
+    background:#fff;
+    border-radius:14px;
+    padding:20px;
+    flex:1 1 300px;
+    max-width:350px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.4s, box-shadow 0.4s, opacity 0.6s;
+    opacity:0;
+    transform: translateY(30px);
+}
+.card:hover {transform: translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.card img {width:100%; border-radius:10px; margin-bottom:12px;}
+.card h3 {margin-bottom:12px; color:#333;}
+.card p {font-size:0.95em; line-height:1.5;}
+
+/* Habilidades */
+.skills {display:flex; flex-wrap:wrap; gap:15px; justify-content:center; opacity:0; transform: translateY(30px); transition: all 0.8s;}
+.skill {background: #e0e0e0; padding:10px 18px; border-radius:25px; font-size:0.95em; transition: all 0.3s;}
+.skill:hover {background:#c8e6c9; transform: scale(1.05);}
+
+/* Contato */
+.contact {text-align:center; margin-top:15px; opacity:0; transform: translateY(30px); transition: all 0.8s;}
+.contact a {
+    display:inline-block;
+    margin:10px;
+    padding:12px 22px;
+    border-radius:30px;
+    background: #4CAF50;
+    color:#fff;
+    font-weight:bold;
+    transition: all 0.3s;
+}
+.contact a i {margin-right:8px;}
+.contact a:hover {background:#45a049; transform: scale(1.05);}
+
+/* Rodapé */
+footer {background:#333; color:#fff; text-align:center; padding:25px; margin-top:50px;}
+
+/* Fade-in animations */
+.fade-in {opacity:1 !important; transform: translateY(0) !important;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Natypanah Fernando</h1>
+    <nav>
+        <ul id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#contato">Contacte-me</a></li>
+        </ul>
+        <span class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></span>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Card Pessoal / Home -->
+    <div id="home" class="personal-card fade-section">
+        <img src="sua-foto.jpg" alt="Natypanah Fernando">
+        <h3>Natypanah Fernando</h3>
+        <p>Desenvolvedor de Sistemas</p>
+        <p>Email: seuemail@email.com</p>
+        <p>Telefone: +245 9XX XXX XXX</p>
+        <p>Cidade: Safim, Guiné-Bissau</p>
+    </div>
+
+    <!-- Sobre -->
+    <section id="sobre" class="fade-section">
+        <h2>Sobre Mim</h2>
+        <p>Sou desenvolvedor de sistemas com foco em soluções que facilitam a gestão de processos, especialmente na área farmacêutica. Tenho experiência em PHP, HTML, CSS, JavaScript, MySQL e integração de APIs. Busco sempre desenvolver sistemas funcionais e intuitivos para otimizar processos.</p>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="fade-section">
+        <h2>Projetos</h2>
+        <div class="section-content">
+            <div class="card">
+                <img src="screenshot-app.png" alt="App de Gestão Farmacêutica">
+                <h3>App de Gestão Farmacêutica</h3>
+                <p>Sistema completo para gerenciamento de farmácias, com cadastro de medicamentos, vendas, estoque, histórico de vendas, gráficos interativos e exportação de relatórios em PDF.</p>
+                <p><strong>Tecnologias:</strong> PHP, HTML, CSS, JS, MySQL, Bootstrap</p>
+                <p><a href="https://github.com/seuusuario/app-farmaceutica" target="_blank"><i class="fab fa-github"></i> Ver Código no GitHub</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="fade-section">
+        <h2>Habilidades</h2>
+        <div class="skills">
+            <span class="skill">PHP</span>
+            <span class="skill">HTML/CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">Bootstrap</span>
+            <span class="skill">Git</span>
+            <span class="skill">Desenvolvimento Web</span>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="fade-section">
+        <h2>Contacte-me</h2>
+        <p class="contact">
+            <a href="mailto:seuemail@email.com"><i class="fas fa-envelope"></i> Email</a>
+            <a href="https://www.linkedin.com/in/seu-linkedin" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/seuusuario" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2025 Natypanah Fernando. Todos os direitos reservados.
+</footer>
+
+<script>
+// Menu hamburger mobile
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Fade-in ao rolar
+const faders = document.querySelectorAll('.fade-section, .card, .skills, .contact, .personal-card');
+const appearOptions = {threshold:0.1, rootMargin:"0px 0px -50px 0px"};
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, appearOptions);
+
+faders.forEach(fader => appearOnScroll.observe(fader));
+</script>
+
+</body>
+</html>
