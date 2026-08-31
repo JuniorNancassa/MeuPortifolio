@@ -1,0 +1,33 @@
+# IDE
+.idea/
+**/.idea/
+
+# Angular
+orange-shield-frontend/node_modules/
+orange-shield-frontend/dist/
+orange-shield-frontend/.angular/
+
+# Spring Boot
+orange-shield/target/
+orange-shield/.idea/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Configurações locais
+application-local.properties
